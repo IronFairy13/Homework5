@@ -40,11 +40,11 @@ jobs:
         run: conan install . --output-folder=build --build=missing
 
       - name: Configure with CMake
-        run: cmake \
-          -B build \
+        run: cmake -B build \
           -DPROJECT_VERSION_PATCH=${{ github.run_number }} \
           -DCMAKE_TOOLCHAIN_FILE=build/conan_toolchain.cmake \
           -DCMAKE_BUILD_TYPE=Release
+
 
       - name: Build
         run: cmake --build build --config Release
